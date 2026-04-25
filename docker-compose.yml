@@ -1,0 +1,68 @@
+version: '3.9'
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Micro-LIMS — Full stack with Postgres
+#
+# Services:
+#   db        – PostgreSQL 16    (internal port 5432)
+#   backend   – Rust / Axum API  (exposed on host port 8080)
+#   frontend  – Vite / React     (exposed on host port 3000)
+#
+# Run:
+#   docker compose up --build      # first time
+#   docker compose up              # after that
+#   docker compose down            # stop
+#   docker compose down -v         # stop + delete DB data
+# ─────────────────────────────────────────────────────────────────────────────
+
+services:
+
+  # ── PostgreSQL ───────────────────────────────────────────────────────────────
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB:       micro_lims
+      POSTGRES_USER:     lims_user
+      POSTGRES_PASSWORD: lims_pass
+    volumes:
+      - pgdata:/var/lib/postgresql/data   # data persists across restarts
+    ports:
+      - "5432:5432"    # expose so you can connect with a DB GUI (TablePlus, DBeaver)
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lims_user -d micro_lims"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # ── Rust / Axum backend ──────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./lism_backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      # "db" resolves to the Postgres container via Docker internal DNS
+      DATABASE_URL:      postgresql://lims_user:lims_pass@db:5432/micro_lims
+      RUST_LOG:          info
+      JWT_SECRET:        change_me_in_production_use_32_plus_chars
+      JWT_EXPIRY_HOURS:  "24"
+    depends_on:
+      db:
+        condition: service_healthy   # wait for Postgres to be ready
+
+  # ── Vite / React frontend ─────────────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./lism_frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:    # named volume so Postgres data survives container restarts

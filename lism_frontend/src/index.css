@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Syne:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-lims-bg: #090c12;
+  --color-lims-bg2: #0e1118;
+  --color-lims-surface: #131720;
+  --color-lims-surface2: #181d28;
+  --color-lims-border: #1e2535;
+  --color-lims-border2: #252d3d;
+  --color-lims-accent: #00e5c3;
+  --color-lims-accent2: #00b89e;
+  --color-lims-red: #ff3d5a;
+  --color-lims-amber: #f5a623;
+  --color-lims-blue: #4d9fff;
+  --color-lims-text: #e8edf5;
+  --color-lims-text2: #b0b8cc;
+  --color-lims-text3: #7c8aaa;
+
+  --font-display: 'Syne', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  background: var(--color-lims-bg);
+  color: var(--color-lims-text);
+  font-family: var(--font-mono);
+}
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--color-lims-bg2); }
+::-webkit-scrollbar-thumb { background: var(--color-lims-border2); border-radius: 3px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.page-enter { animation: fadeUp 0.2s ease both; }
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+.pulse-dot { animation: pulse-dot 2s infinite; }
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 229, 195, 0); }
+  50%      { box-shadow: 0 0 0 6px rgba(0, 229, 195, 0.1); }
+}
+
+/* Smooth transitions */
+button, a, input, select, textarea {
+  transition: all 150ms ease;
+}
+
+/* Active link styling */
+a.active {
+  color: var(--color-lims-accent);
+}
+
+/* Scrollbar styling for dark mode */
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-lims-text3);
+}
+
+/* Focus states */
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--color-lims-accent);
+}
+
+/* Selection styling */
+::selection {
+  background: var(--color-lims-accent);
+  color: var(--color-lims-bg);
+}
+
+/* Table row hover */
+tbody tr {
+  transition: background-color 150ms ease;
+}
+
+/* Badge animations */
+.badge {
+  animation: fadeUp 0.3s ease both;
+}
+
+/* Card hover effect */
+[role="card"] {
+  transition: all 200ms ease;
+}
+
+[role="card"]:hover {
+  border-color: rgba(0, 229, 195, 0.3);
+}
+
+/* Modal animation */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Status indicators */
+.status-pass { color: var(--color-lims-accent); }
+.status-fail { color: var(--color-lims-red); }
+.status-pending { color: var(--color-lims-amber); }

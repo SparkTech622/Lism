@@ -1,0 +1,14 @@
+C:\Users\san\OneDrive\Desktop\projects\LISM\lism_backend\target\debug\deps\serde-ce277756af163aa1.d: C:\Users\san\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\lib.rs C:\Users\san\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\integer128.rs C:\Users\san\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\private\mod.rs C:\Users\san\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\private\de.rs C:\Users\san\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\private\ser.rs C:\Users\san\OneDrive\Desktop\projects\LISM\lism_backend\target\debug\build\serde-67fe26e88cfbd9a0\out/private.rs
+
+C:\Users\san\OneDrive\Desktop\projects\LISM\lism_backend\target\debug\deps\libserde-ce277756af163aa1.rlib: C:\Users\san\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\lib.rs C:\Users\san\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\integer128.rs C:\Users\san\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\private\mod.rs C:\Users\san\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\private\de.rs C:\Users\san\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\private\ser.rs C:\Users\san\OneDrive\Desktop\projects\LISM\lism_backend\target\debug\build\serde-67fe26e88cfbd9a0\out/private.rs
+
+C:\Users\san\OneDrive\Desktop\projects\LISM\lism_backend\target\debug\deps\libserde-ce277756af163aa1.rmeta: C:\Users\san\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\lib.rs C:\Users\san\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\integer128.rs C:\Users\san\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\private\mod.rs C:\Users\san\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\private\de.rs C:\Users\san\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\private\ser.rs C:\Users\san\OneDrive\Desktop\projects\LISM\lism_backend\target\debug\build\serde-67fe26e88cfbd9a0\out/private.rs
+
+C:\Users\san\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\lib.rs:
+C:\Users\san\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\integer128.rs:
+C:\Users\san\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\private\mod.rs:
+C:\Users\san\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\private\de.rs:
+C:\Users\san\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\private\ser.rs:
+C:\Users\san\OneDrive\Desktop\projects\LISM\lism_backend\target\debug\build\serde-67fe26e88cfbd9a0\out/private.rs:
+
+# env-dep:OUT_DIR=C:\\Users\\san\\OneDrive\\Desktop\\projects\\LISM\\lism_backend\\target\\debug\\build\\serde-67fe26e88cfbd9a0\\out
